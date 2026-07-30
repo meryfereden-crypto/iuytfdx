@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 4 English & Amharic Vocabulary Explorer</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        fredoka: ['"Fredoka One"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        amharic: ['"Noto Sans Ethiopic"', 'sans-serif']
+                    },
+                    colors: {
+                        brand: {
+                            purple: '#6C5CE7',
+                            pink: '#FD79A8',
+                            yellow: '#FDCB6E',
+                            green: '#00B894',
+                            blue: '#0984E3',
+                            orange: '#E17055',
+                            dark: '#2D3436',
+                            light: '#F8F9FA'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+            background-color: #F3F4F6;
+        }
+        .font-fredoka { font-family: 'Fredoka One', cursive; }
+        .font-amharic { font-family: 'Noto Sans Ethiopic', sans-serif; }
+        
+        /* Custom Animations */
+        @keyframes bounce-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-bounce-gentle {
+            animation: bounce-gentle 2s infinite ease-in-out;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(100%) scale(0.8); opacity: 0.9; }
+            100% { transform: translateY(-120vh) scale(1.1); opacity: 0.2; }
+        }
+        .balloon {
+            position: absolute;
+            animation: float-up 9s linear infinite;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Card Flip Effect */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-indigo-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-amber-400 text-indigo-900 w-10 h-10 rounded-2xl flex items-center justify-center font-fredoka text-2xl shadow-md">
+                    G4
+                </div>
+                <div>
+                    <h1 class="font-fredoka text-xl sm:text-2xl tracking-wide">Vocab Quest: People & Work</h1>
+                    <p class="text-xs text-indigo-200 hidden sm:block">Grade 4 English • Unit 1 Synonyms & Amharic</p>
+                </div>
+            </div>
+
+            <!-- Voice Controls & Stats Header -->
+            <div class="flex items-center space-x-3 mt-2 sm:mt-0">
+                <!-- Speaker Badge -->
+                <div class="flex items-center bg-indigo-700/80 px-3 py-1.5 rounded-xl text-xs font-semibold space-x-2 border border-indigo-500/30">
+                    <i class="fa-solid font-bold text-amber-300 fa-microphone-lines"></i>
+                    <span>UK Female Speaker</span>
+                </div>
+
+                <!-- Stars / Score Counter -->
+                <div class="bg-amber-400 text-amber-950 font-bold px-3 py-1.5 rounded-xl text-sm flex items-center space-x-1 shadow">
+                    <i class="fa-solid fa-star text-amber-600"></i>
+                    <span id="global-stars">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full">
+        <!-- Navigation Buttons -->
+        <div class="flex flex-wrap justify-center gap-2 mb-6">
+            <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn px-5 py-2.5 rounded-2xl font-bold transition flex items-center space-x-2 bg-indigo-600 text-white shadow-md">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>1. Vocab Lab</span>
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-5 py-2.5 rounded-2xl font-bold transition flex items-center space-x-2 bg-white text-slate-700 hover:bg-indigo-50 shadow-sm border border-slate-200">
+                <i class="fa-solid fa-circle-question"></i>
+                <span>2. Quiz Challenge</span>
+            </button>
+            <button onclick="switchTab('match')" id="tab-match" class="tab-btn px-5 py-2.5 rounded-2xl font-bold transition flex items-center space-x-2 bg-white text-slate-700 hover:bg-indigo-50 shadow-sm border border-slate-200">
+                <i class="fa-solid fa-puzzle-piece"></i>
+                <span>3. Memory Match</span>
+            </button>
+            <button onclick="switchTab('balloon')" id="tab-balloon" class="tab-btn px-5 py-2.5 rounded-2xl font-bold transition flex items-center space-x-2 bg-white text-slate-700 hover:bg-indigo-50 shadow-sm border border-slate-200">
+                <i class="fa-solid fa-fly"></i>
+                <span>4. Balloon Pop</span>
+            </button>
+        </div>
+
+        <!-- TAB 1: Flashcards / Vocab Explorer -->
+        <section id="sec-flashcards" class="tab-content">
+            <!-- Filter Bar -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 mb-6 flex flex-wrap gap-3 justify-between items-center">
+                <div class="flex flex-wrap gap-2" id="category-filters">
+                    <button onclick="filterCategory('all')" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm">All (45)</button>
+                    <button onclick="filterCategory('occupations')" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-indigo-50">Occupations (17)</button>
+                    <button onclick="filterCategory('passage')" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-indigo-50">Reading Passage (13)</button>
+                    <button onclick="filterCategory('verbs')" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-indigo-50">Action Verbs (8)</button>
+                    <button onclick="filterCategory('grammar')" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-indigo-50">Prepositions & Grammar (7)</button>
+                </div>
+
+                <div class="relative w-full sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-sm"></i>
+                    <input type="text" id="search-input" onkeyup="searchVocab()" placeholder="Search word or Amharic..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </div>
+
+            <!-- Flashcard Display & Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="vocab-card-grid">
+                <!-- Dynamic cards populated via JS -->
+            </div>
+        </section>
+
+        <!-- TAB 2: Quiz Challenge -->
+        <section id="sec-quiz" class="tab-content hidden max-w-3xl mx-auto">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-indigo-100">
+                <!-- Quiz Progress Bar & Header -->
+                <div class="flex justify-between items-center mb-4">
+                    <span id="quiz-question-number" class="text-xs font-bold tracking-wider text-indigo-600 uppercase bg-indigo-50 px-3 py-1.5 rounded-xl">Question 1 of 10</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs font-semibold text-slate-500">Mode:</span>
+                        <select id="quiz-mode-select" onchange="resetQuiz()" class="text-xs bg-slate-100 font-bold border border-slate-200 rounded-xl px-2 py-1 focus:outline-none">
+                            <option value="both">Both Synonyms & Amharic</option>
+                            <option value="synonym">Synonyms Only</option>
+                            <option value="amharic">Amharic Equivalents Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mb-6">
+                    <div id="quiz-progress-fill" class="bg-indigo-600 h-full w-0 transition-all duration-300"></div>
+                </div>
+
+                <!-- Question Prompt Box -->
+                <div class="text-center py-6 px-4 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl border border-indigo-100 mb-6 relative">
+                    <button onclick="speakCurrentQuestion()" class="absolute top-3 right-3 bg-indigo-600 hover:bg-indigo-700 text-white w-9 h-9 rounded-full flex items-center justify-center shadow transition" title="Listen with British Accent">
+                        <i class="fa-solid fa-volume-high text-sm"></i>
+                    </button>
+                    <p id="quiz-prompt-type" class="text-xs font-extrabold text-indigo-500 tracking-wider uppercase mb-1">Contextual Synonym</p>
+                    <h2 id="quiz-prompt-word" class="text-2xl sm:text-3xl font-fredoka text-slate-800 mb-2">Shop keeper</h2>
+                    <p id="quiz-prompt-context" class="text-xs text-slate-500 italic">Grade 4 Unit 1 • Occupations</p>
+                </div>
+
+                <!-- Answer Options Grid (Balanced 25% distribution across A, B, C, D) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6" id="quiz-options-container">
+                    <!-- Options injected dynamically -->
+                </div>
+
+                <!-- Feedback Banner -->
+                <div id="quiz-feedback" class="hidden p-4 rounded-2xl text-center font-bold text-sm transition mb-4"></div>
+
+                <!-- Action Button -->
+                <div class="flex justify-end">
+                    <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-md flex items-center space-x-2">
+                        <span>Next Question</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: Memory Match Game -->
+        <section id="sec-match" class="tab-content hidden max-w-4xl mx-auto">
+            <div class="bg-white rounded-3xl p-6 shadow-xl border border-indigo-100">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="font-fredoka text-2xl text-slate-800">Memory Match Challenge</h2>
+                        <p class="text-xs text-slate-500">Pair each English word with its Synonym or Amharic equivalent!</p>
+                    </div>
+                    <button onclick="initMatchGame()" class="px-4 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 rounded-xl text-xs font-bold flex items-center space-x-1 transition">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>New Cards</span>
+                    </button>
+                </div>
+
+                <!-- Memory Cards Grid -->
+                <div id="match-card-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                    <!-- Cards dynamically rendered -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: Balloon Pop Arcade -->
+        <section id="sec-balloon" class="tab-content hidden max-w-4xl mx-auto">
+            <div class="bg-white rounded-3xl p-6 shadow-xl border border-indigo-100">
+                <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
+                    <div>
+                        <h2 class="font-fredoka text-2xl text-slate-800">Balloon Pop Arcade</h2>
+                        <p class="text-xs text-slate-500">Pop the balloon that matches the target word!</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <span class="bg-indigo-50 text-indigo-700 font-bold px-3 py-1 rounded-xl text-xs">Target Word Target</span>
+                        <button onclick="startBalloonGame()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold shadow">
+                            Start / Restart Game
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Target Display Header -->
+                <div class="bg-amber-100 border border-amber-200 p-4 rounded-2xl text-center mb-4">
+                    <span id="balloon-target-label" class="text-xs font-bold text-amber-800 uppercase tracking-wide">Find the Amharic Equivalent for:</span>
+                    <h3 id="balloon-target-word" class="text-2xl font-fredoka text-amber-950 mt-0.5">Pilot</h3>
+                </div>
+
+                <!-- Arcade Canvas / Floating Area -->
+                <div id="balloon-stage" class="relative bg-gradient-to-b from-sky-200 via-sky-100 to-indigo-100 h-[380px] rounded-2xl overflow-hidden border border-sky-300 flex items-center justify-center">
+                    <div id="balloon-start-overlay" class="text-center bg-white/90 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-slate-200">
+                        <i class="fa-solid fa-balloon text-red-500 text-5xl mb-3 animate-bounce-gentle"></i>
+                        <h4 class="font-fredoka text-xl text-slate-800">Ready to Pop Balloons?</h4>
+                        <p class="text-xs text-slate-600 max-w-xs mx-auto mt-1 mb-4">Floating balloons carry translations and synonyms. Tap the correct balloon to earn stars!</p>
+                        <button onclick="startBalloonGame()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-md">
+                            Play Now!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>Grade 4 English Student's Book • Unit 1 Vocabulary: People and Their Work</p>
+            <p class="mt-1 text-slate-400">Features Contextual Synonyms, Amharic Translations & British Female Voice Pronunciation</p>
+        </div>
+    </footer>
+
+    <script>
+        /* Complete 45 Vocabulary Items isolated from Grade 4 English Unit 1 */
+        const VOCABULARY_DATA = [
+            // 1. Occupations & Professions (ሥራዎችና ሙያዎች) - 17 items
+            { id: 1, category: 'occupations', word: 'Shop keeper', definition: 'A person who owns or manages a store or shop.', synonym: 'Storekeeper / Retailer', amharic: 'ሱቅ ጠባቂ / ባለሱቅ', example: 'The shop keeper sells food and fruits.' },
+            { id: 2, category: 'occupations', word: 'Tour guide', definition: 'A person who guides visitors and shows historical places.', synonym: 'Sightseeing guide / Escort', amharic: 'የጎብኚዎች መሪ / ቱር ጋይድ', example: 'The tour guide shows tourists historical places.' },
+            { id: 3, category: 'occupations', word: 'Pilot', definition: 'A trained professional who operates and flies airplanes.', synonym: 'Aviator / Aircraft flyer', amharic: 'አውሮፕላን አብራሪ', example: 'A pilot flies airplanes safely in the sky.' },
+            { id: 4, category: 'occupations', word: 'Nurse', definition: 'A healthcare worker who cares for sick or injured people.', synonym: 'Healthcare assistant / Caregiver', amharic: 'ነርስ / የሕክምና ረዳት', example: 'The nurse helps sick people in the clinic.' },
+            { id: 5, category: 'occupations', word: 'Dentist', definition: 'A specialist doctor who takes care of teeth and gums.', synonym: 'Dental surgeon / Tooth doctor', amharic: 'የጥርስ ሐኪም', example: 'The dentist checks and cleans our teeth.' },
+            { id: 6, category: 'occupations', word: 'Barber', definition: 'A person whose job is cutting and styling people\'s hair.', synonym: 'Haircutter / Hairdresser', amharic: 'ፀጉር ቆራጭ', example: 'The barber cuts hair neatly.' },
+            { id: 7, category: 'occupations', word: 'Fire fighter', definition: 'A brave worker who puts out dangerous fires and rescues people.', synonym: 'Fireman / Emergency responder', amharic: 'እሳት አደጋ ተከላካይ', example: 'Fire fighters put out dangerous fires.' },
+            { id: 8, category: 'occupations', word: 'Waiter', definition: 'A male server who brings food and drinks to restaurant tables.', synonym: 'Table server (male)', amharic: 'አስተናጋጅ (ወንድ)', example: 'The waiter served delicious food at the restaurant.' },
+            { id: 9, category: 'occupations', word: 'Waitress', definition: 'A female server who brings food and drinks to restaurant tables.', synonym: 'Table server (female)', amharic: 'አስተናጋጅ (ሴት)', example: 'The waitress brought us fresh juice.' },
+            { id: 10, category: 'occupations', word: 'Cleaner', definition: 'A person employed to clean and keep buildings tidy.', synonym: 'Janitor / Housekeeper', amharic: 'ፅዳት ሰራተኛ', example: 'The cleaner keeps our school clean and tidy.' },
+            { id: 11, category: 'occupations', word: 'Teacher', definition: 'An educator who helps students learn new skills and subjects.', synonym: 'Educator / Instructor', amharic: 'አስተማሪ / መምህር', example: 'Our teacher explains English lessons clearly.' },
+            { id: 12, category: 'occupations', word: 'Farmer', definition: 'A person who grows crops and raises farm animals.', synonym: 'Cultivator / Agriculturist', amharic: 'ገበሬ', example: 'The farmer grows crops and vegetables.' },
+            { id: 13, category: 'occupations', word: 'Doctor', definition: 'A medical professional qualified to diagnose and treat sick people.', synonym: 'Physician / Medical practitioner', amharic: 'ሐኪም / ዶክተር', example: 'The doctor treats patients at the hospital.' },
+            { id: 14, category: 'occupations', word: 'Cashier', definition: 'A person who handles payments and money in stores or banks.', synonym: 'Paymaster / Teller', amharic: 'ገንዘብ ተቀባይ', example: 'The cashier collected money at the store.' },
+            { id: 15, category: 'occupations', word: 'Painter', definition: 'An artist who paints artwork or decorates walls and buildings.', synonym: 'Artist / Decorator', amharic: 'ሠዓሊ / ቀለም ቅቢ', example: 'The painter decorated the school building.' },
+            { id: 16, category: 'occupations', word: 'Guard', definition: 'A security person who protects a place, property, or people.', synonym: 'Security officer / Watchman', amharic: 'ዘበኛ / ጥበቃ', example: 'The guard keeps our community safe.' },
+            { id: 17, category: 'occupations', word: 'Actor', definition: 'A performer who acts in plays, movies, or shows.', synonym: 'Performer / Dramatic artist', amharic: 'ተዋናይ', example: 'The actor played a role in the show.' },
+
+            // 2. Reading Passage Vocabulary (ከምንባቡ የተወጣጡ ቃላት) - 13 items
+            { id: 18, category: 'passage', word: 'Interests', synonym: 'Passions / Desires / Preferences', amharic: 'ፍላጎቶች / ዝንባሌዎች', example: 'Children have different hobbies and interests.' },
+            { id: 19, category: 'passage', word: 'Various', synonym: 'Different / Assorted / Diverse', amharic: 'የተለያዩ / ልዩ ልዩ', example: 'There are various jobs in our town.' },
+            { id: 20, category: 'passage', word: 'Diverse', synonym: 'Varied / Assorted / Multiple', amharic: 'ልዩ ልዩ / ሁለገብ', example: 'People provide diverse community services.' },
+            { id: 21, category: 'passage', word: 'Services', synonym: 'Assistance / Help / Duties', amharic: 'አገልግሎቶች', example: 'Hospitals provide essential medical services.' },
+            { id: 22, category: 'passage', word: 'Department', synonym: 'Section / Division / Branch', amharic: 'ክፍል / ዘርፍ', example: 'She works in the health department.' },
+            { id: 23, category: 'passage', word: 'Crazy', synonym: 'Hectic / Chaotic / Extremely busy', amharic: 'ውካባ የበዛበት / የተዘበራረቀ', example: 'Morning traffic in town can be very crazy.' },
+            { id: 24, category: 'passage', word: 'Vacation', synonym: 'Holiday / Break / Leave', amharic: 'ዕረፍት / የዕረፍት ጊዜ', example: 'We visited Lalibela during our school vacation.' },
+            { id: 25, category: 'passage', word: 'Tourist', synonym: 'Visitor / Sightseer / Traveler', amharic: 'ጎብኚ / ቱሪስት', example: 'The tourist took photos of historic places.' },
+            { id: 26, category: 'passage', word: 'Enjoyable', synonym: 'Pleasant / Delightful / Fun', amharic: 'ደስ የሚል / አዝናኝ', example: 'Learning English with games is enjoyable.' },
+            { id: 27, category: 'passage', word: 'Culture', synonym: 'Tradition / Customs / Heritage', amharic: 'ባህል / ወግ', example: 'Ethiopia has a rich and vibrant culture.' },
+            { id: 28, category: 'passage', word: 'Patient', synonym: 'Sick person / Care recipient', amharic: 'ታካሚ / நோተኛ', example: 'The doctor cares for each patient kindly.' },
+            { id: 29, category: 'passage', word: 'Treatment', synonym: 'Medical care / Therapy / Cure', amharic: 'ሕክምና / የሕክምና እርዳታ', example: 'Proper treatment helps patients heal quickly.' },
+            { id: 30, category: 'passage', word: 'Toothache', synonym: 'Dental pain / Tooth pain', amharic: 'የጥርስ ሕመም', example: 'He went to the dentist because of a toothache.' },
+
+            // 3. Action Verbs & Daily Activities (የድርጊት ቃላት) - 8 items
+            { id: 31, category: 'verbs', word: 'Feed', synonym: 'Nourish / Give food to', amharic: 'መመገብ / ማብላት', example: 'Farmers feed farm animals every morning.' },
+            { id: 32, category: 'verbs', word: 'Grow', synonym: 'Cultivate / Raise / Produce', amharic: 'ማብቀል / ማሳደግ', example: 'Farmers grow maize and teff.' },
+            { id: 33, category: 'verbs', word: 'Speak', synonym: 'Talk / Converse / Communicate', amharic: 'መናገር / መነጋገር', example: 'Students speak polite English in class.' },
+            { id: 34, category: 'verbs', word: 'Teach', synonym: 'Instruct / Educate / Train', amharic: 'ማስተማር', example: 'Teachers teach us reading and math.' },
+            { id: 35, category: 'verbs', word: 'Sing', synonym: 'Vocalize / Chant', amharic: 'መዘመር / ዘፈን መዘመር', example: 'Children sing traditional songs together.' },
+            { id: 36, category: 'verbs', word: 'Help', synonym: 'Assist / Support', amharic: 'መርዳት / ማገዝ', example: 'We should help elderly people.' },
+            { id: 37, category: 'verbs', word: 'Treat', synonym: 'Cure / Care for / Attend to', amharic: 'ማከም / ማስተናገድ', example: 'Nurses treat injured patients.' },
+            { id: 38, category: 'verbs', word: 'Visit', synonym: 'Tour / Call upon / Go to see', amharic: 'መጎብኘት', example: 'Tourists visit national parks.' },
+
+            // 4. Prepositions of Place & Grammar Vocabulary (የቦታ አመልካችና የሰዋሰው ቃላት) - 7 items
+            { id: 39, category: 'grammar', word: 'In front of', synonym: 'Ahead of / Facing', amharic: 'ፊት ለፊት', example: 'The teacher stands in front of the classroom.' },
+            { id: 40, category: 'grammar', word: 'Behind', synonym: 'At the back of / Rear', amharic: 'ከጀርባ / ከበስተኋላ', example: 'The garden is located behind the school.' },
+            { id: 41, category: 'grammar', word: 'Next to', synonym: 'Beside / Adjacent to', amharic: 'አጠገብ / ጎን', example: 'The bank is next to the post office.' },
+            { id: 42, category: 'grammar', word: 'Opposite to', synonym: 'Facing across / Across from', amharic: 'ትይዩ / ፊት ለፊት ተቃራኒ', example: 'The library is opposite to the park.' },
+            { id: 43, category: 'grammar', word: 'Near', synonym: 'Close to / Nearby', amharic: 'ቅርብ / አቅራቢያ', example: 'Our home is near the market.' },
+            { id: 44, category: 'grammar', word: 'Habitual', synonym: 'Regular / Customary / Routine', amharic: 'ልማዳዊ / ዘወትራዊ', example: 'Brushing teeth is a habitual daily action.' },
+            { id: 45, category: 'grammar', word: 'Specific', synonym: 'Particular / Exact / Definite', amharic: 'የተወሰነ / ልዩ', example: 'Please state the specific occupation name.' }
+        ];
+
+        // Global State Variables
+        let currentCategory = 'all';
+        let globalStars = 0;
+        let quizQuestions = [];
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let selectedVoice = null;
+
+        /* Web Speech Synthesis Setup - Enforce Female British Accent */
+        function initSpeechEngine() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = () => {
+                    const voices = window.speechSynthesis.getVoices();
+                    // Prioritize British Female Voices
+                    selectedVoice = voices.find(v => v.lang.includes('en-GB') && (v.name.includes('Female') || v.name.includes('Hazel') || v.name.includes('Sonia') || v.name.includes('Victoria') || v.name.includes('Google UK English Female'))) 
+                                  || voices.find(v => v.lang.includes('en-GB'))
+                                  || voices.find(v => v.lang.startsWith('en'));
+                };
+            }
+        }
+
+        function speakWord(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel(); // Stop ongoing speech
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.85; // Slightly slower for Grade 4 learners
+            utterance.pitch = 1.1; // Friendly pitch
+            if (selectedVoice) {
+                utterance.voice = selectedVoice;
+            } else {
+                utterance.lang = 'en-GB';
+            }
+            window.speechSynthesis.speak(utterance);
+        }
+
+        /* Web Audio API Sound Effects */
+        function playSfx(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'correct') {
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+                    osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.15); // E5
+                    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.3);
+                } else if (type === 'pop') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(300, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(80, ctx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.4, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.08);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.08);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, ctx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(110, ctx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.2);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.2);
+                }
+            } catch(e) { console.log('Audio Context muted'); }
+        }
+
+        /* Tab Switching Logic */
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                el.classList.add('bg-white', 'text-slate-700', 'hover:bg-indigo-50');
+            });
+
+            document.getElementById(`sec-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('bg-white', 'text-slate-700', 'hover:bg-indigo-50');
+            activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+
+            if (tabName === 'quiz') resetQuiz();
+            if (tabName === 'match') initMatchGame();
+        }
+
+        /* Render Vocab Flashcards */
+        function renderFlashcards(items) {
+            const grid = document.getElementById('vocab-card-grid');
+            grid.innerHTML = '';
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-4 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between group';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-600 tracking-wider">${item.category}</span>
+                            <button onclick="speakWord('${item.word.replace(/'/g, "\\'")}')" class="text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 p-2 rounded-xl transition" title="Listen with British Voice">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-xl font-fredoka text-slate-800 mb-1">${item.word}</h3>
+                        ${item.definition ? `
+                        <div class="mb-2.5 bg-indigo-50/70 p-2 rounded-xl border border-indigo-100">
+                            <p class="text-[10px] font-extrabold text-indigo-600 uppercase tracking-wider mb-0.5"><i class="fa-solid fa-circle-info mr-1"></i>Definition</p>
+                            <p class="text-xs text-slate-700 font-medium leading-relaxed">${item.definition}</p>
+                        </div>` : ''}
+                        <div class="mb-3">
+                            <p class="text-xs text-slate-500 font-semibold">Synonym:</p>
+                            <p class="text-xs font-bold text-slate-700">${item.synonym}</p>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200/60 p-2.5 rounded-xl mb-3">
+                            <p class="text-[10px] text-amber-700 font-bold uppercase">Amharic Equivalent (አማርኛ)</p>
+                            <p class="text-sm font-bold font-amharic text-amber-950">${item.amharic}</p>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-slate-100">
+                        <p class="text-xs text-slate-500 italic">"${item.example}"</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-indigo-50');
+            });
+            event.target.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-indigo-50');
+            event.target.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+
+            const filtered = cat === 'all' ? VOCABULARY_DATA : VOCABULARY_DATA.filter(item => item.category === cat);
+            renderFlashcards(filtered);
+        }
+
+        function searchVocab() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const filtered = VOCABULARY_DATA.filter(item => 
+                (currentCategory === 'all' || item.category === currentCategory) &&
+                (item.word.toLowerCase().includes(query) || 
+                 item.synonym.toLowerCase().includes(query) || 
+                 item.amharic.includes(query))
+            );
+            renderFlashcards(filtered);
+        }
+
+        /* Generate Quiz with Balanced Correct Answer Distribution (A, B, C, D equally 25%) */
+        function resetQuiz() {
+            const mode = document.getElementById('quiz-mode-select').value;
+            const shuffledPool = [...VOCABULARY_DATA].sort(() => 0.5 - Math.random());
+            const selectedItems = shuffledPool.slice(0, 12); // 12 questions
+
+            quizQuestions = selectedItems.map((item, qIndex) => {
+                // Determine question target type: Synonym or Amharic
+                let type = mode;
+                if (mode === 'both') {
+                    type = (qIndex % 2 === 0) ? 'synonym' : 'amharic';
+                }
+
+                const correctAnswer = (type === 'synonym') ? item.synonym : item.amharic;
+                
+                // Fetch 3 wrong distractors from other items
+                const otherItems = VOCABULARY_DATA.filter(i => i.id !== item.id);
+                const wrongDistractors = [...otherItems]
+                    .sort(() => 0.5 - Math.random())
+                    .slice(0, 3)
+                    .map(i => (type === 'synonym') ? i.synonym : i.amharic);
+
+                // STRICT EQUAL BALANCED DISTRIBUTION:
+                // Force target position to cycle through index 0, 1, 2, 3 (A, B, C, D) evenly
+                const targetPositionIndex = qIndex % 4; // 0=A, 1=B, 2=C, 3=D
+
+                // Construct options array placed specifically
+                let options = [];
+                let wrongPointer = 0;
+                for (let i = 0; i < 4; i++) {
+                    if (i === targetPositionIndex) {
+                        options.push(correctAnswer);
+                    } else {
+                        options.push(wrongDistractors[wrongPointer++]);
+                    }
+                }
+
+                return {
+                    item: item,
+                    type: type,
+                    correctAnswer: correctAnswer,
+                    correctIndex: targetPositionIndex, // Stores exact option index
+                    options: options
+                };
+            });
+
+            currentQuizIndex = 0;
+            quizScore = 0;
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            if (currentQuizIndex >= quizQuestions.length) {
+                renderQuizComplete();
+                return;
+            }
+
+            const q = quizQuestions[currentQuizIndex];
+            document.getElementById('quiz-question-number').innerText = `Question ${currentQuizIndex + 1} of ${quizQuestions.length}`;
+            document.getElementById('quiz-progress-fill').style.width = `${((currentQuizIndex) / quizQuestions.length) * 100}%`;
+
+            document.getElementById('quiz-prompt-type').innerText = q.type === 'synonym' ? 'Find Contextual Synonym' : 'Find Amharic Equivalent (አማርኛ)';
+            document.getElementById('quiz-prompt-word').innerText = q.item.word;
+            document.getElementById('quiz-prompt-context').innerText = `Context sentence: "${q.item.example}"`;
+
+            // Clear feedback & Next button
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.className = 'hidden p-4 rounded-2xl text-center font-bold text-sm transition mb-4';
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            // Render Options (A, B, C, D)
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = '';
+
+            const prefixes = ['A', 'B', 'C', 'D'];
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `quiz-opt-btn border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/50 p-4 rounded-2xl text-left transition flex items-center space-x-3 w-full group`;
+                btn.onclick = () => handleQuizAnswer(idx);
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 font-fredoka flex items-center justify-center text-sm font-bold flex-shrink-0 transition">${prefixes[idx]}</span>
+                    <span class="text-sm font-bold text-slate-800 ${q.type === 'amharic' ? 'font-amharic text-base' : ''}">${optText}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Speak word automatically with British female accent
+            speakWord(q.item.word);
+        }
+
+        function speakCurrentQuestion() {
+            if (quizQuestions[currentQuizIndex]) {
+                speakWord(quizQuestions[currentQuizIndex].item.word);
+            }
+        }
+
+        function handleQuizAnswer(selectedIndex) {
+            const q = quizQuestions[currentQuizIndex];
+            const optionBtns = document.querySelectorAll('.quiz-opt-btn');
+            
+            // Disable further clicks
+            optionBtns.forEach(btn => btn.onclick = null);
+
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.classList.remove('hidden');
+
+            if (selectedIndex === q.correctIndex) {
+                // Correct!
+                playSfx('correct');
+                quizScore++;
+                addStars(5);
+                optionBtns[selectedIndex].classList.remove('border-slate-200', 'bg-white');
+                optionBtns[selectedIndex].classList.add('border-emerald-500', 'bg-emerald-50');
+
+                feedbackEl.classList.add('bg-emerald-100', 'text-emerald-900', 'border', 'border-emerald-300');
+                feedbackEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i> Splendid! That is correct (+5 stars)`;
+                
+                // British Praise Speech
+                speakWord("Splendid! Jolly good!");
+            } else {
+                // Incorrect
+                playSfx('wrong');
+                optionBtns[selectedIndex].classList.remove('border-slate-200', 'bg-white');
+                optionBtns[selectedIndex].classList.add('border-rose-500', 'bg-rose-50');
+
+                // Highlight correct one
+                optionBtns[q.correctIndex].classList.remove('border-slate-200', 'bg-white');
+                optionBtns[q.correctIndex].classList.add('border-emerald-500', 'bg-emerald-50');
+
+                feedbackEl.classList.add('bg-rose-100', 'text-rose-900', 'border', 'border-rose-300');
+                feedbackEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-2"></i> Unlucky! Correct answer was Option ${['A','B','C','D'][q.correctIndex]}.`;
+            }
+
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIndex++;
+            showQuizQuestion();
+        }
+
+        function renderQuizComplete() {
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = '';
+            document.getElementById('quiz-progress-fill').style.width = '100%';
+
+            const promptBox = document.querySelector('#sec-quiz .bg-gradient-to-br');
+            promptBox.innerHTML = `
+                <div class="py-6">
+                    <i class="fa-solid fa-trophy text-amber-500 text-6xl mb-3 animate-bounce-gentle"></i>
+                    <h2 class="text-3xl font-fredoka text-slate-800">Quiz Completed!</h2>
+                    <p class="text-slate-600 mt-2 font-bold">You scored ${quizScore} out of ${quizQuestions.length}</p>
+                    <p class="text-xs text-indigo-600 mt-1">Excellent practice on Unit 1 Synonyms & Amharic!</p>
+                    <button onclick="resetQuiz()" class="mt-6 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-md">
+                        Try Another Quiz
+                    </button>
+                </div>
+            `;
+            speakWord(`Brilliant effort! You scored ${quizScore} out of ${quizQuestions.length}`);
+        }
+
+        /* Memory Match Game Logic */
+        let matchCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+
+        function initMatchGame() {
+            const grid = document.getElementById('match-card-grid');
+            grid.innerHTML = '';
+            flippedCards = [];
+            matchedPairs = 0;
+
+            // Pick 6 random vocab items
+            const selected = [...VOCABULARY_DATA].sort(() => 0.5 - Math.random()).slice(0, 6);
+            matchCards = [];
+
+            selected.forEach((item, i) => {
+                // Card A: English Word
+                matchCards.push({
+                    pairId: i,
+                    type: 'word',
+                    text: item.word,
+                    isAmharic: false
+                });
+                // Card B: Synonym OR Amharic Equivalent
+                const useAmharic = i % 2 === 0;
+                matchCards.push({
+                    pairId: i,
+                    type: 'match',
+                    text: useAmharic ? item.amharic : item.synonym,
+                    isAmharic: useAmharic
+                });
+            });
+
+            // Shuffle match cards
+            matchCards.sort(() => 0.5 - Math.random());
+
+            matchCards.forEach((cardData, idx) => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'match-card bg-indigo-600 text-white rounded-2xl h-28 flex items-center justify-center p-3 text-center cursor-pointer shadow-md hover:scale-105 transition font-bold select-none';
+                cardEl.dataset.idx = idx;
+                cardEl.innerHTML = `<i class="fa-solid fa-star text-amber-300 text-2xl"></i>`;
+                cardEl.onclick = () => handleMatchCardClick(cardEl, cardData);
+                grid.appendChild(cardEl);
+            });
+        }
+
+        function handleMatchCardClick(cardEl, data) {
+            if (flippedCards.length >= 2 || cardEl.classList.contains('matched') || cardEl.classList.contains('flipped')) return;
+
+            // Flip Card
+            cardEl.classList.remove('bg-indigo-600', 'text-white');
+            cardEl.classList.add('bg-white', 'text-slate-800', 'border-2', 'border-indigo-500', 'flipped');
+            cardEl.innerHTML = `<span class="${data.isAmharic ? 'font-amharic text-base' : 'text-sm'} font-bold">${data.text}</span>`;
+            
+            if (data.type === 'word') speakWord(data.text);
+
+            flippedCards.push({ el: cardEl, data: data });
+
+            if (flippedCards.length === 2) {
+                const [c1, c2] = flippedCards;
+                if (c1.data.pairId === c2.data.pairId) {
+                    // Match found!
+                    playSfx('correct');
+                    addStars(3);
+                    c1.el.classList.add('matched', 'bg-emerald-50', 'border-emerald-500');
+                    c2.el.classList.add('matched', 'bg-emerald-50', 'border-emerald-500');
+                    flippedCards = [];
+                    matchedPairs++;
+
+                    if (matchedPairs === 6) {
+                        setTimeout(() => {
+                            speakWord("Splendid! You matched all pairs!");
+                        }, 400);
+                    }
+                } else {
+                    // Not matched
+                    playSfx('wrong');
+                    setTimeout(() => {
+                        [c1, c2].forEach(c => {
+                            c.el.classList.remove('bg-white', 'text-slate-800', 'border-2', 'border-indigo-500', 'flipped');
+                            c.el.classList.add('bg-indigo-600', 'text-white');
+                            c.el.innerHTML = `<i class="fa-solid fa-star text-amber-300 text-2xl"></i>`;
+                        });
+                        flippedCards = [];
+                    }, 1000);
+                }
+            }
+        }
+
+        /* Balloon Pop Game Engine */
+        let balloonTarget = null;
+        let balloonTimer = null;
+
+        function startBalloonGame() {
+            const stage = document.getElementById('balloon-stage');
+            stage.innerHTML = ''; // Clear stage
+
+            // Pick a target vocabulary item
+            balloonTarget = VOCABULARY_DATA[Math.floor(Math.random() * VOCABULARY_DATA.length)];
+            const isAmharicTarget = Math.random() > 0.5;
+
+            document.getElementById('balloon-target-label').innerText = isAmharicTarget ? 'Pop the Amharic Translation for:' : 'Pop the Contextual Synonym for:';
+            document.getElementById('balloon-target-word').innerText = balloonTarget.word;
+
+            speakWord(balloonTarget.word);
+
+            // Correct option
+            const correctText = isAmharicTarget ? balloonTarget.amharic : balloonTarget.synonym;
+
+            // 3 Wrong Distractors
+            const wrongDistractors = VOCABULARY_DATA.filter(i => i.id !== balloonTarget.id)
+                .sort(() => 0.5 - Math.random())
+                .slice(0, 3)
+                .map(i => isAmharicTarget ? i.amharic : i.synonym);
+
+            const balloonOptions = [correctText, ...wrongDistractors].sort(() => 0.5 - Math.random());
+
+            const colors = ['bg-pink-500', 'bg-indigo-500', 'bg-amber-500', 'bg-emerald-500'];
+
+            balloonOptions.forEach((optText, index) => {
+                const b = document.createElement('div');
+                b.className = `balloon ${colors[index % colors.length]} text-white px-4 py-3 rounded-full text-center shadow-lg font-bold flex flex-col items-center justify-center border-2 border-white/40 cursor-pointer min-w-[120px] max-w-[180px]`;
+                b.style.left = `${15 + index * 22}%`;
+                b.style.animationDelay = `${index * 0.6}s`;
+                
+                b.innerHTML = `
+                    <span class="${isAmharicTarget ? 'font-amharic text-sm' : 'text-xs'}">${optText}</span>
+                    <i class="fa-solid fa-location-pin text-white/60 text-[10px] mt-1"></i>
+                `;
+
+                b.onclick = () => {
+                    playSfx('pop');
+                    if (optText === correctText) {
+                        addStars(4);
+                        b.style.transform = 'scale(1.4)';
+                        b.style.opacity = '0';
+                        speakWord("Good job!");
+                        setTimeout(() => startBalloonGame(), 800);
+                    } else {
+                        b.style.transform = 'shake';
+                        b.classList.add('bg-slate-400');
+                        playSfx('wrong');
+                    }
+                };
+
+                stage.appendChild(b);
+            });
+        }
+
+        function addStars(num) {
+            globalStars += num;
+            document.getElementById('global-stars').innerText = globalStars;
+        }
+
+        /* Page Load Initialization */
+        window.onload = function() {
+            initSpeechEngine();
+            renderFlashcards(VOCABULARY_DATA);
+        };
+    </script>
+</body>
+</html>
